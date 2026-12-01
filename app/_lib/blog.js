@@ -25,13 +25,35 @@ function kartu(a) {
         </article>`;
 }
 
+// Jendela nomor halaman: maksimal 7 slot. Bila halaman banyak, tampilkan
+// halaman pertama, terakhir, dan sekitar halaman aktif, sisanya elipsis,
+// supaya baris pagination tidak memenuhi layar.
+function daftarNomor(aktif) {
+  if (jumlahHalaman <= 7)
+    return Array.from({ length: jumlahHalaman }, (_, i) => i + 1);
+  const set = new Set([1, jumlahHalaman, aktif - 1, aktif, aktif + 1]);
+  const list = [...set]
+    .filter((n) => n >= 1 && n <= jumlahHalaman)
+    .sort((a, b) => a - b);
+  const out = [];
+  let prev = 0;
+  for (const n of list) {
+    if (prev && n - prev > 1) out.push('…');
+    out.push(n);
+    prev = n;
+  }
+  return out;
+}
+
 function navigasi(aktif) {
   if (jumlahHalaman <= 1) return '';
-  const nomor = Array.from({ length: jumlahHalaman }, (_, i) => i + 1)
+  const nomor = daftarNomor(aktif)
     .map((n) =>
-      n === aktif
-        ? `<span class="page-num active" aria-current="page">${n}</span>`
-        : `<a class="page-num" href="${urlHalaman(n)}">${n}</a>`
+      n === '…'
+        ? `<span class="page-ellipsis" aria-hidden="true">…</span>`
+        : n === aktif
+          ? `<span class="page-num active" aria-current="page">${n}</span>`
+          : `<a class="page-num" href="${urlHalaman(n)}">${n}</a>`
     )
     .join('\n        ');
   const sebelum =

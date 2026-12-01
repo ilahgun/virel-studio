@@ -98,6 +98,7 @@ p.section-sub { color: var(--muted); max-width: 760px; margin-bottom: 28px; }
 }
 .pagination .page-num:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
 .pagination .page-num.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pagination .page-ellipsis { padding: 10px 2px; color: var(--muted); font-weight: 700; }
 .pagination .is-disabled { opacity: 0.45; pointer-events: none; }
 
 /* ---------- Kartu ---------- */
