@@ -225,6 +225,7 @@ export default function SiteScripts() {
           '" loading="lazy"></a>\n          '
         : '';
       const tags = (a.tags || [])
+        .slice(0, 3)
         .map(
           (t) =>
             '<button type="button" class="tag-chip" data-tag="' +
