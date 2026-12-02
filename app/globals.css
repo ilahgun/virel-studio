@@ -695,6 +695,21 @@ a.cat-badge:hover { background: rgba(34, 211, 238, 0.3); }
 .blog-empty p { margin-bottom: 14px; color: var(--muted-2); }
 .article-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -12px 0 24px; }
 
+/* Layout blog dua kolom: pencarian + kategori di sidebar kiri yang
+   sticky (tetap terlihat saat daftar artikel di-scroll); di layar
+   kecil sidebar menumpuk di atas daftar dan tidak sticky. */
+.blog-layout { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 30px; align-items: start; }
+.blog-side { position: sticky; top: 84px; }
+html.js .blog-side .blog-tools { margin-bottom: 0; }
+.blog-side .blog-cats { flex-direction: column; align-items: stretch; }
+.blog-side .cat-chip { display: flex; align-items: center; justify-content: space-between; text-align: left; }
+@media (max-width: 900px) {
+  .blog-layout { grid-template-columns: 1fr; }
+  .blog-side { position: static; }
+  .blog-side .blog-cats { flex-direction: row; }
+  .blog-side .cat-chip { display: inline-block; text-align: center; }
+}
+
 /* ---------- Artikel ---------- */
 .article-body { color: #2b2b47; }
 .article-body h2 {
