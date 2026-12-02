@@ -13,7 +13,7 @@ const WA_NUMBER = '6285169944574';
 const REVEAL_SELECTOR =
   '.edu-service, .card, .step, .faq-item, .side-block, .edu-why-panel, ' +
   '.edu-cta-card, .edu-cta, .article-hero, .pagination, .promo-band, ' +
-  '.table-wrap, .edu-sec-head, h2.section-title, p.section-sub';
+  '.table-wrap, .edu-sec-head, .blog-tools, h2.section-title, p.section-sub';
 
 export default function SiteScripts() {
   useEffect(() => {
@@ -178,6 +178,178 @@ export default function SiteScripts() {
       if (hero && onMove) hero.removeEventListener('mousemove', onMove);
       if (hero && onLeave) hero.removeEventListener('mouseleave', onLeave);
       if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  /* --- Blog: pencarian + filter kategori (client-side) ---
+     Data seluruh artikel tertanam di #blogData oleh _lib/blog.js, jadi
+     pencarian menjangkau semua halaman pagination. Saat filter aktif,
+     grid diisi hasil filter dan pagination disembunyikan; saat filter
+     dikosongkan, tampilan statis asli halaman itu dipulihkan. */
+  useEffect(() => {
+    const input = document.getElementById('blogSearch');
+    const grid = document.getElementById('blogGrid');
+    const dataEl = document.getElementById('blogData');
+    if (!input || !grid || !dataEl) return undefined;
+    let katalog = [];
+    try {
+      katalog = JSON.parse(dataEl.textContent);
+    } catch (e) {
+      return undefined;
+    }
+    const countEl = document.getElementById('blogCount');
+    const nav = document.querySelector('.pagination');
+    const chips = Array.from(document.querySelectorAll('.cat-chip[data-kat]'));
+    const gridAsli = grid.innerHTML;
+    let katAktif = 'semua';
+    let timer = null;
+
+    const esc = (s) =>
+      String(s).replace(
+        /[&<>"']/g,
+        (c) =>
+          ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
+      );
+
+    // Markup kartu sama seperti kartu() di _lib/blog.js, plus kelas
+    // rv-done agar kartu hasil render JS langsung terlihat (tidak
+    // menunggu scroll-reveal).
+    function kartuHtml(a) {
+      const thumb = a.gambar
+        ? '<a href="/artikel/' +
+          a.slug +
+          '"><img class="blog-thumb" src="' +
+          a.gambar +
+          '" alt="' +
+          esc(a.kataKunci) +
+          '" loading="lazy"></a>\n          '
+        : '';
+      const tags = (a.tags || [])
+        .map(
+          (t) =>
+            '<button type="button" class="tag-chip" data-tag="' +
+            esc(t) +
+            '">#' +
+            esc(t) +
+            '</button>'
+        )
+        .join(' ');
+      return (
+        '<article class="card blog-card rv-done">\n          ' +
+        thumb +
+        '<div class="card-top"><span class="cat-badge">' +
+        esc(a.kategori) +
+        '</span><span class="meta">' +
+        esc(a.tanggal) +
+        '</span></div>\n          <h3><a href="/artikel/' +
+        a.slug +
+        '">' +
+        esc(a.judul) +
+        '</a></h3>\n          <p>' +
+        esc(a.ringkasan) +
+        '</p>\n          ' +
+        (tags ? '<div class="tag-row">' + tags + '</div>\n          ' : '') +
+        '<a class="btn btn-outline-dark" href="/artikel/' +
+        a.slug +
+        '">Baca Artikel</a>\n        </article>'
+      );
+    }
+
+    function terapkan() {
+      const q = input.value.trim().toLowerCase();
+      if (!q && katAktif === 'semua') {
+        grid.innerHTML = gridAsli;
+        // Node hasil pulihan adalah node baru: tandai selesai reveal
+        // supaya tidak tersembunyi menunggu IntersectionObserver.
+        grid
+          .querySelectorAll('.card')
+          .forEach((el) => el.classList.add('rv-done'));
+        if (nav) nav.style.display = '';
+        if (countEl) countEl.hidden = true;
+        return;
+      }
+      const hasil = katalog.filter((a) => {
+        if (katAktif !== 'semua' && a.kategori !== katAktif) return false;
+        if (!q) return true;
+        const teks = (
+          a.judul +
+          ' ' +
+          a.ringkasan +
+          ' ' +
+          a.kategori +
+          ' ' +
+          a.kataKunci +
+          ' ' +
+          (a.tags || []).join(' ')
+        ).toLowerCase();
+        return q.split(/\s+/).every((kata) => teks.includes(kata));
+      });
+      grid.innerHTML = hasil.length
+        ? hasil.map(kartuHtml).join('\n        ')
+        : '<div class="blog-empty"><p>Tidak ada artikel yang cocok. Coba kata kunci lain atau pilih kategori Semua.</p><button type="button" class="btn btn-outline-dark" id="blogReset">Atur Ulang Filter</button></div>';
+      if (nav) nav.style.display = 'none';
+      if (countEl) {
+        countEl.hidden = false;
+        countEl.textContent =
+          'Menampilkan ' + hasil.length + ' dari ' + katalog.length + ' artikel';
+      }
+      const reset = document.getElementById('blogReset');
+      if (reset) reset.addEventListener('click', aturUlang);
+    }
+
+    function aturUlang() {
+      input.value = '';
+      katAktif = 'semua';
+      chips.forEach((c) =>
+        c.classList.toggle('active', c.getAttribute('data-kat') === 'semua')
+      );
+      terapkan();
+    }
+
+    const onInput = () => {
+      clearTimeout(timer);
+      timer = setTimeout(terapkan, 150);
+    };
+    const onChip = (e) => {
+      const btn = e.target.closest('.cat-chip[data-kat]');
+      if (!btn) return;
+      katAktif = btn.getAttribute('data-kat');
+      chips.forEach((c) => c.classList.toggle('active', c === btn));
+      terapkan();
+    };
+    const onTag = (e) => {
+      const btn = e.target.closest('.tag-chip[data-tag]');
+      if (!btn) return;
+      input.value = btn.getAttribute('data-tag');
+      terapkan();
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    input.addEventListener('input', onInput);
+    document.addEventListener('click', onChip);
+    grid.addEventListener('click', onTag);
+
+    // Preset dari URL: /blog?kategori=... dan /blog?cari=...
+    // (dipakai lencana kategori dan chip tag di halaman artikel).
+    const params = new URLSearchParams(location.search);
+    const katParam = params.get('kategori');
+    const cariParam = params.get('cari');
+    if (
+      katParam &&
+      chips.some((c) => c.getAttribute('data-kat') === katParam)
+    ) {
+      katAktif = katParam;
+      chips.forEach((c) =>
+        c.classList.toggle('active', c.getAttribute('data-kat') === katParam)
+      );
+    }
+    if (cariParam) input.value = cariParam;
+    if (katParam || cariParam) terapkan();
+
+    return () => {
+      input.removeEventListener('input', onInput);
+      document.removeEventListener('click', onChip);
+      grid.removeEventListener('click', onTag);
+      clearTimeout(timer);
     };
   }, []);
 

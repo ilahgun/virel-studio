@@ -10,19 +10,83 @@ export function urlHalaman(n) {
   return n === 1 ? '/blog' : `/blog/${n}`;
 }
 
-// Kartu artikel dari content/artikel/index.json (terbaru di atas),
-// markup sama persis seperti kartu blog lama.
+// Kartu artikel dari content/artikel/index.json (terbaru di atas).
+// Setiap kartu membawa lencana kategori + chip tag temanya; chip tag
+// adalah tombol yang mengisi kolom pencarian blog (lihat SiteScripts).
 function kartu(a) {
   // Thumbnail featured image; alt wajib = kata kunci utama artikel.
   const thumb = a.gambar
     ? `<a href="/artikel/${a.slug}"><img class="blog-thumb" src="${a.gambar}" alt="${escapeHtml(a.kataKunci)}" loading="lazy"></a>\n          `
     : '';
+  const tags = (a.tags || [])
+    .map(
+      (t) =>
+        `<button type="button" class="tag-chip" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`
+    )
+    .join(' ');
   return `<article class="card blog-card">
-          ${thumb}<div class="meta">${escapeHtml(a.tanggal)} • Tim Virel Studio • ${escapeHtml(a.kategori)}</div>
+          ${thumb}<div class="card-top"><span class="cat-badge">${escapeHtml(a.kategori)}</span><span class="meta">${escapeHtml(a.tanggal)}</span></div>
           <h3><a href="/artikel/${a.slug}">${escapeHtml(a.judul)}</a></h3>
           <p>${escapeHtml(a.ringkasan)}</p>
-          <a class="btn btn-outline-dark" href="/artikel/${a.slug}">Baca Artikel</a>
+          ${tags ? `<div class="tag-row">${tags}</div>\n          ` : ''}<a class="btn btn-outline-dark" href="/artikel/${a.slug}">Baca Artikel</a>
         </article>`;
+}
+
+// Urutan chip kategori di toolbar (taksonomi tetap blog).
+const URUTAN_KATEGORI = [
+  'Dasar & Biaya',
+  'Website untuk Bisnis',
+  'SEO & Pemasaran',
+  'Jualan & Konversi',
+  'Aplikasi & Game',
+  'Teknis & Perawatan',
+];
+
+// Toolbar blog: kolom pencarian + chip filter kategori (dengan jumlah
+// artikel per kategori) + baris hitungan hasil. Logika filternya hidup
+// di SiteScripts; tanpa JavaScript toolbar ini tidak ditampilkan
+// (kelas blog-tools hanya aktif di bawah html.js).
+function toolbar() {
+  const hitung = new Map();
+  for (const a of semuaArtikel)
+    hitung.set(a.kategori, (hitung.get(a.kategori) || 0) + 1);
+  const kats = [
+    ...URUTAN_KATEGORI.filter((k) => hitung.has(k)),
+    ...[...hitung.keys()].filter((k) => !URUTAN_KATEGORI.includes(k)),
+  ];
+  const chips = kats
+    .map(
+      (k) =>
+        `<button type="button" class="cat-chip" data-kat="${escapeHtml(k)}">${escapeHtml(k)} <span class="cat-count">${hitung.get(k)}</span></button>`
+    )
+    .join('\n        ');
+  return `<div class="blog-tools">
+        <div class="blog-search">
+          <input type="search" id="blogSearch" placeholder="Cari artikel, topik, atau tag..." aria-label="Cari artikel blog" autocomplete="off">
+        </div>
+        <div class="blog-cats" role="group" aria-label="Filter kategori artikel">
+        <button type="button" class="cat-chip active" data-kat="semua">Semua <span class="cat-count">${semuaArtikel.length}</span></button>
+        ${chips}
+        </div>
+        <p class="blog-count" id="blogCount" hidden></p>
+      </div>
+`;
+}
+
+// Katalog ringkas seluruh artikel untuk pencarian/filter client-side
+// (pencarian menjangkau semua halaman pagination, bukan cuma yang tampil).
+function katalogJson() {
+  const data = semuaArtikel.map((a) => ({
+    slug: a.slug,
+    judul: a.judul,
+    tanggal: a.tanggal,
+    kategori: a.kategori,
+    tags: a.tags || [],
+    ringkasan: a.ringkasan,
+    kataKunci: a.kataKunci,
+    gambar: a.gambar || null,
+  }));
+  return `<script type="application/json" id="blogData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n      `;
 }
 
 // Jendela nomor halaman: maksimal 7 slot. Bila halaman banyak, tampilkan
@@ -74,7 +138,10 @@ function navigasi(aktif) {
 }
 
 export function renderBlog(halaman) {
-  const top = readFragment('pages/blog-top.html');
+  const top = readFragment('pages/blog-top.html').replace(
+    '<!-- BLOG_TOOLS -->',
+    () => toolbar() + katalogJson()
+  );
   const bottom = readFragment('pages/blog-bottom.html');
   const potong = semuaArtikel.slice(
     (halaman - 1) * PER_HALAMAN,

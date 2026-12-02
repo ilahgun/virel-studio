@@ -652,6 +652,49 @@ table.compare td { border-bottom-color: var(--line-2); }
 .pagination .page-num:hover { border-color: var(--brand); color: var(--brand-dark); }
 .pagination .page-num.active { background: var(--brand); border-color: var(--brand); color: #fff; }
 
+/* ---------- Blog: pencarian + filter kategori + tag ---------- */
+/* Toolbar hanya tampil bila JavaScript aktif (tanpa JS, daftar +
+   pagination statis tetap utuh seperti semula). */
+.blog-tools { display: none; }
+html.js .blog-tools { display: block; margin-bottom: 22px; }
+.blog-search input {
+  width: 100%; padding: 13px 18px; font: inherit; font-size: 1rem;
+  color: var(--ink-2); background: #fff;
+  border: 1.5px solid var(--line-2); border-radius: 999px;
+}
+.blog-search input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25); }
+.blog-cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.cat-chip {
+  font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  padding: 8px 14px; border-radius: 999px;
+  color: var(--ink-2); background: #fff; border: 1.5px solid var(--line-2);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.cat-chip:hover { border-color: var(--brand); color: var(--brand-dark); }
+.cat-chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+.cat-chip .cat-count { opacity: 0.65; font-weight: 700; font-size: 0.8rem; margin-left: 2px; }
+.blog-count { margin-top: 12px; color: var(--muted-2); font-size: 0.92rem; }
+.blog-card .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.cat-badge {
+  display: inline-block; padding: 4px 11px; border-radius: 999px;
+  background: rgba(34, 211, 238, 0.16); color: var(--brand-dark);
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap;
+}
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 14px; }
+.tag-chip {
+  font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  padding: 4px 10px; border-radius: 999px;
+  color: var(--brand-dark); background: transparent; border: 1px solid var(--line-2);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.tag-chip:hover { border-color: var(--brand); background: rgba(34, 211, 238, 0.12); }
+a.tag-chip { text-decoration: none; }
+a.cat-badge { text-decoration: none; }
+a.cat-badge:hover { background: rgba(34, 211, 238, 0.3); }
+.blog-empty { grid-column: 1 / -1; text-align: center; padding: 34px 20px; border: 1.5px dashed var(--line-2); border-radius: 14px; }
+.blog-empty p { margin-bottom: 14px; color: var(--muted-2); }
+.article-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -12px 0 24px; }
+
 /* ---------- Artikel ---------- */
 .article-body { color: #2b2b47; }
 .article-body h2 {
@@ -732,11 +775,11 @@ html.js .page-head p { animation: rise-in 0.6s cubic-bezier(0.22, 0.61, 0.36, 1)
    Daftar pemilih di bawah ini HARUS sama dengan REVEAL_SELECTOR
    di SiteScripts.js. Keadaan tersembunyi hanya berlaku selama
    belum .revealed / .rv-done dan pengaman .rv-off belum aktif. */
-html.js:not(.rv-off) :is(.edu-service, .card, .step, .faq-item, .side-block, .edu-why-panel, .edu-cta-card, .edu-cta, .article-hero, .pagination, .promo-band, .table-wrap, .edu-sec-head, h2.section-title, p.section-sub):not(.revealed):not(.rv-done) {
+html.js:not(.rv-off) :is(.edu-service, .card, .step, .faq-item, .side-block, .edu-why-panel, .edu-cta-card, .edu-cta, .article-hero, .pagination, .promo-band, .table-wrap, .edu-sec-head, .blog-tools, h2.section-title, p.section-sub):not(.revealed):not(.rv-done) {
   opacity: 0;
   transform: translateY(28px);
 }
-html.js :is(.edu-service, .card, .step, .faq-item, .side-block, .edu-why-panel, .edu-cta-card, .edu-cta, .article-hero, .pagination, .promo-band, .table-wrap, .edu-sec-head, h2.section-title, p.section-sub).revealed {
+html.js :is(.edu-service, .card, .step, .faq-item, .side-block, .edu-why-panel, .edu-cta-card, .edu-cta, .article-hero, .pagination, .promo-band, .table-wrap, .edu-sec-head, .blog-tools, h2.section-title, p.section-sub).revealed {
   transition: opacity 0.7s ease var(--rd, 0s), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) var(--rd, 0s);
 }
 /* Jeda berurutan untuk anak grid/list saat reveal bersamaan */
@@ -788,7 +831,7 @@ html.js :is(.edu-service, .card, .step, .faq-item, .side-block, .edu-why-panel, 
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
-  html.js:not(.rv-off) :is(.edu-service, .card, .step, .faq-item, .side-block, .edu-why-panel, .edu-cta-card, .edu-cta, .article-hero, .pagination, .promo-band, .table-wrap, .edu-sec-head, h2.section-title, p.section-sub):not(.revealed):not(.rv-done) {
+  html.js:not(.rv-off) :is(.edu-service, .card, .step, .faq-item, .side-block, .edu-why-panel, .edu-cta-card, .edu-cta, .article-hero, .pagination, .promo-band, .table-wrap, .edu-sec-head, .blog-tools, h2.section-title, p.section-sub):not(.revealed):not(.rv-done) {
     opacity: 1;
     transform: none;
   }
