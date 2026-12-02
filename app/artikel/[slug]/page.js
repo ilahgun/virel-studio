@@ -33,6 +33,40 @@ export default async function ArtikelPage({ params }) {
   const a = artikelBySlug(slug);
   if (!a) notFound();
   const isi = readFragment(`artikel/${a.slug}.html`);
+  // Data terstruktur artikel + breadcrumb untuk Google (SEO).
+  const urlArtikel = `${BASE_URL}/artikel/${a.slug}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        headline: a.judul,
+        description: a.metaDescription,
+        ...(a.gambar ? { image: `${BASE_URL}${a.gambar}` } : {}),
+        datePublished: a.tanggalISO,
+        dateModified: a.tanggalISO,
+        inLanguage: 'id-ID',
+        articleSection: a.kategori,
+        keywords: [a.kataKunci, ...(a.tags || [])].join(', '),
+        author: { '@type': 'Organization', name: 'Virel Studio', url: `${BASE_URL}/` },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Virel Studio',
+          url: `${BASE_URL}/`,
+          logo: { '@type': 'ImageObject', url: `${BASE_URL}/assets/maskot-lambai-512.png` },
+        },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': urlArtikel },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${BASE_URL}/blog` },
+          { '@type': 'ListItem', position: 3, name: a.judul, item: urlArtikel },
+        ],
+      },
+    ],
+  };
   // Kepala artikel sama persis seperti halaman artikel lama:
   // tautan kembali, satu-satunya <h1>, dan baris tanggal.
   // Isi artikel kini duduk di kolom kiri layout dua kolom;
@@ -44,16 +78,22 @@ export default async function ArtikelPage({ params }) {
 ${a.gambar ? `      <img class="article-hero" src="${a.gambar}" alt="${escapeHtml(a.kataKunci)}">\n` : ''}
 ${isi}`;
   return (
-    <main>
-      <section className="block">
-        <div className="container article-layout">
-          <div
-            className="article-body"
-            dangerouslySetInnerHTML={{ __html: body }}
-          />
-          <ArticleSidebar aktif={a} daftar={semuaArtikel} />
-        </div>
-      </section>
-    </main>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <main>
+        <section className="block">
+          <div className="container article-layout">
+            <div
+              className="article-body"
+              dangerouslySetInnerHTML={{ __html: body }}
+            />
+            <ArticleSidebar aktif={a} daftar={semuaArtikel} />
+          </div>
+        </section>
+      </main>
+    </>
   );
 }
