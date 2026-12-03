@@ -719,20 +719,17 @@ html.js .blog-side .blog-tools { margin-bottom: 0; }
   .blog-side .cat-chip { display: inline-block; text-align: center; }
 }
 
-/* Halaman blog di desktop: kepala halaman dan sidebar diam seperti
-   sudah sticky, yang bergerak hanya kolom daftar artikelnya (scroll
-   internal di .blog-main). Shell setinggi sisa viewport di bawah
-   header lengket (62px + jarak 22px = offset 84px yang sama dengan
-   sticky sidebar). Di layar kecil aturan ini tidak berlaku: halaman
-   scroll seperti biasa. */
+/* Kepala halaman blog ikut sticky seperti sidebar (desktop, scroll
+   halaman tetap utuh): band judul diam di bawah header saat halaman
+   di-scroll. Sidebar menempel tepat di bawah band: tingginya diukur
+   SiteScripts ke variabel --blog-head-h. Margin bawah band dipindah
+   jadi margin atas layout supaya tidak ada celah transparan di bawah
+   band yang menempel. Di layar kecil band tidak sticky, sama seperti
+   sidebar. */
 @media (min-width: 901px) {
-  .blog-shell { display: flex; flex-direction: column; height: calc(100dvh - 84px); }
-  .blog-shell .page-head { flex: none; margin-bottom: 0; }
-  .blog-shell section.block { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 24px; }
-  .blog-shell section.block > .container { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-top: 24px; }
-  .blog-shell .blog-layout { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
-  .blog-shell .blog-side { position: static; min-height: 0; overflow-y: auto; }
-  .blog-shell .blog-main { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 10px; scrollbar-gutter: stable; }
+  html.js .blog-head { position: sticky; top: 84px; z-index: 30; margin-bottom: 0; }
+  html.js .blog-layout { margin-top: 40px; }
+  html.js .blog-side { top: calc(84px + var(--blog-head-h, 0px)); }
 }
 
 /* ---------- Artikel ---------- */

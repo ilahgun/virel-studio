@@ -354,5 +354,20 @@ export default function SiteScripts() {
     };
   }, []);
 
+  // Kepala halaman blog sticky: ukur tingginya supaya sidebar bisa
+  // menempel tepat di bawahnya (variabel --blog-head-h di globals.css).
+  useEffect(() => {
+    const head = document.querySelector('.blog-head');
+    if (!head) return undefined;
+    const set = () =>
+      document.documentElement.style.setProperty(
+        '--blog-head-h',
+        `${head.offsetHeight}px`
+      );
+    set();
+    window.addEventListener('resize', set);
+    return () => window.removeEventListener('resize', set);
+  }, []);
+
   return null;
 }
