@@ -354,19 +354,62 @@ export default function SiteScripts() {
     };
   }, []);
 
-  // Kepala halaman blog sticky: ukur tingginya supaya sidebar bisa
-  // menempel tepat di bawahnya (variabel --blog-head-h di globals.css).
+  // Kepala halaman blog sticky: ukur tinggi header situs dan band
+  // judul supaya band menempel rapat di bawah header dan sidebar
+  // menempel tepat di bawah band (variabel --nav-h dan --blog-head-h
+  // di globals.css). Saat scroll mentok bawah, sidebar terdorong naik
+  // oleh ujung layout; band digeser naik sejumlah yang sama lewat
+  // transform supaya tidak menutupi sidebar (keduanya bergerak seperti
+  // satu kesatuan, band akhirnya bersembunyi di balik header situs).
   useEffect(() => {
     const head = document.querySelector('.blog-head');
     if (!head) return undefined;
-    const set = () =>
-      document.documentElement.style.setProperty(
-        '--blog-head-h',
-        `${head.offsetHeight}px`
-      );
-    set();
-    window.addEventListener('resize', set);
-    return () => window.removeEventListener('resize', set);
+    const nav = document.querySelector('.site-nav');
+    const layout = document.querySelector('.blog-layout');
+    const side = document.querySelector('.blog-side');
+    const root = document.documentElement;
+    const setVars = () => {
+      if (nav) root.style.setProperty('--nav-h', `${nav.offsetHeight}px`);
+      root.style.setProperty('--blog-head-h', `${head.offsetHeight}px`);
+    };
+    let ticking = false;
+    const coordinate = () => {
+      if (getComputedStyle(head).position !== 'sticky' || !layout || !side) {
+        head.style.transform = '';
+        return;
+      }
+      const stuckBottom =
+        (nav ? nav.offsetHeight : 0) + head.offsetHeight + side.offsetHeight;
+      const collision = stuckBottom - layout.getBoundingClientRect().bottom;
+      head.style.transform =
+        collision > 0
+          ? `translateY(${-Math.min(collision, head.offsetHeight)}px)`
+          : '';
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        coordinate();
+      });
+    };
+    setVars();
+    coordinate();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        setVars();
+        coordinate();
+      });
+    }
+    window.addEventListener('resize', setVars);
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('resize', setVars);
+      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   return null;

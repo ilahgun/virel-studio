@@ -727,9 +727,9 @@ html.js .blog-side .blog-tools { margin-bottom: 0; }
    band yang menempel. Di layar kecil band tidak sticky, sama seperti
    sidebar. */
 @media (min-width: 901px) {
-  html.js .blog-head { position: sticky; top: 84px; z-index: 30; margin-bottom: 0; }
+  html.js .blog-head { position: sticky; top: var(--nav-h, 64px); z-index: 30; margin-bottom: 0; }
   html.js .blog-layout { margin-top: 40px; }
-  html.js .blog-side { top: calc(84px + var(--blog-head-h, 0px)); }
+  html.js .blog-side { top: calc(var(--nav-h, 64px) + var(--blog-head-h, 0px)); }
 }
 
 /* ---------- Artikel ---------- */
