@@ -720,16 +720,18 @@ html.js .blog-side .blog-tools { margin-bottom: 0; }
 }
 
 /* Kepala halaman blog ikut sticky seperti sidebar (desktop, scroll
-   halaman tetap utuh): band judul diam di bawah header saat halaman
-   di-scroll. Sidebar menempel tepat di bawah band: tingginya diukur
-   SiteScripts ke variabel --blog-head-h. Margin bawah band dipindah
-   jadi margin atas layout supaya tidak ada celah transparan di bawah
-   band yang menempel. Di layar kecil band tidak sticky, sama seperti
-   sidebar. */
+   halaman tetap utuh): band judul diam rapat di bawah header, dan
+   sidebar diam di posisi alaminya di bawah band (sticky top = posisi
+   awalnya, jadi sidebar tidak ikut naik saat halaman di-scroll; yang
+   bergerak hanya daftar artikelnya). Tinggi band diukur SiteScripts
+   ke variabel --blog-head-h, tinggi header ke --nav-h. Margin bawah
+   band dipindah jadi margin atas layout (40px, ikut terhitung di
+   posisi alami sidebar). Di layar kecil band tidak sticky, sama
+   seperti sidebar. */
 @media (min-width: 901px) {
   html.js .blog-head { position: sticky; top: var(--nav-h, 64px); z-index: 30; margin-bottom: 0; }
   html.js .blog-layout { margin-top: 40px; }
-  html.js .blog-side { top: calc(var(--nav-h, 64px) + var(--blog-head-h, 0px)); }
+  html.js .blog-side { top: calc(var(--nav-h, 64px) + var(--blog-head-h, 0px) + 40px); }
 }
 
 /* ---------- Artikel ---------- */

@@ -378,8 +378,12 @@ export default function SiteScripts() {
         head.style.transform = '';
         return;
       }
+      const gap = parseFloat(getComputedStyle(layout).marginTop) || 0;
       const stuckBottom =
-        (nav ? nav.offsetHeight : 0) + head.offsetHeight + side.offsetHeight;
+        (nav ? nav.offsetHeight : 0) +
+        head.offsetHeight +
+        gap +
+        side.offsetHeight;
       const collision = stuckBottom - layout.getBoundingClientRect().bottom;
       head.style.transform =
         collision > 0
