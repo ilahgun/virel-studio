@@ -719,6 +719,22 @@ html.js .blog-side .blog-tools { margin-bottom: 0; }
   .blog-side .cat-chip { display: inline-block; text-align: center; }
 }
 
+/* Halaman blog di desktop: kepala halaman dan sidebar diam seperti
+   sudah sticky, yang bergerak hanya kolom daftar artikelnya (scroll
+   internal di .blog-main). Shell setinggi sisa viewport di bawah
+   header lengket (62px + jarak 22px = offset 84px yang sama dengan
+   sticky sidebar). Di layar kecil aturan ini tidak berlaku: halaman
+   scroll seperti biasa. */
+@media (min-width: 901px) {
+  .blog-shell { display: flex; flex-direction: column; height: calc(100dvh - 84px); }
+  .blog-shell .page-head { flex: none; margin-bottom: 0; }
+  .blog-shell section.block { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 24px; }
+  .blog-shell section.block > .container { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-top: 24px; }
+  .blog-shell .blog-layout { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  .blog-shell .blog-side { position: static; min-height: 0; overflow-y: auto; }
+  .blog-shell .blog-main { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 10px; scrollbar-gutter: stable; }
+}
+
 /* ---------- Artikel ---------- */
 .article-body { color: #2b2b47; }
 .article-body h2 {
