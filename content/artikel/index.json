@@ -1,5 +1,22 @@
 [
   {
+    "slug": "keamanan-website-umkm",
+    "gambar": "/artikel/keamanan-website-umkm.jpg",
+    "judul": "Keamanan Website UMKM: SSL, Backup, dan Update Rutin",
+    "tanggal": "6 Desember 2026",
+    "tanggalISO": "2026-12-06",
+    "kategori": "Teknis & Perawatan",
+    "kataKunci": "keamanan website UMKM",
+    "metaDescription": "Keamanan website UMKM dimulai dari SSL, backup, dan update rutin. Pelajari cara melindungi website toko dari peretasan dengan langkah sederhana.",
+    "ringkasan": "SSL, backup berkala, dan update rutin sudah menutup sebagian besar celah peretasan di website UMKM. Ini panduan praktisnya langkah demi langkah.",
+    "tags": [
+      "keamanan website",
+      "SSL",
+      "backup website",
+      "UMKM"
+    ]
+  },
+  {
     "slug": "foto-produk-untuk-website",
     "gambar": "/artikel/foto-produk-untuk-website.jpg",
     "judul": "Foto Produk untuk Website: Cara Memotret Produk UMKM Supaya Terlihat Profesional",
