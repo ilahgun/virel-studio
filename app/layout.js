@@ -61,6 +61,16 @@ export default function RootLayout({ children }) {
   return (
     <html lang="id" suppressHydrationWarning>
       <head>
+        {/* Google Tag Manager (GTM-KD544DCG) — dipasang manual atas
+            permintaan user 8 Des 2026, tepat setelah <head> di semua
+            halaman lewat layout utama. */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KD544DCG" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag(\'js\', new Date());',
+          }}
+        />
         {/* Penanda JS aktif sebelum paint: animasi masuk & scroll-reveal di
             globals.css hanya berlaku di bawah html.js, jadi tanpa JS semua
             konten tetap terlihat. Pengaman rv-off: bila skrip utama gagal
@@ -77,6 +87,16 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        {/* Google Tag Manager (noscript) — pasangan wajib tag di head,
+            tepat setelah <body>. */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-KD544DCG"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
         <Header />
         {children}
         <Footer />
