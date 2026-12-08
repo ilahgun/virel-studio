@@ -1,5 +1,22 @@
 [
   {
+    "slug": "google-analytics-untuk-pemula",
+    "gambar": "/artikel/google-analytics-untuk-pemula.jpg",
+    "judul": "Google Analytics untuk Pemula: Membaca Pengunjung Website",
+    "tanggal": "8 Desember 2026",
+    "tanggalISO": "2026-12-08",
+    "kategori": "SEO & Pemasaran",
+    "kataKunci": "Google Analytics untuk pemula",
+    "metaDescription": "Google Analytics untuk pemula: pelajari cara memasang GA4, membaca 4 angka dasar, dan mengubah data pengunjung menjadi keputusan bisnis yang sederhana.",
+    "ringkasan": "Website tanpa data seperti toko tanpa tahu siapa yang masuk. Ini cara membaca pengunjung website Anda dengan Google Analytics, dari pemasangan sampai keputusan bisnis.",
+    "tags": [
+      "google analytics",
+      "analisis website",
+      "pengunjung website",
+      "UMKM"
+    ]
+  },
+  {
     "slug": "email-bisnis-domain-sendiri",
     "gambar": "/artikel/email-bisnis-domain-sendiri.jpg",
     "judul": "Email Bisnis dengan Domain Sendiri: Cara Membuat dan Manfaatnya",
