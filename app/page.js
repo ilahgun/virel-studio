@@ -4,7 +4,7 @@ import { readFragment, pageMetadata } from './_lib/content';
 export const metadata = pageMetadata({
   title: 'Virel Studio | Jasa Pembuatan Website, Aplikasi & Game',
   description:
-    'Virel Studio adalah jasa pembuatan website, aplikasi, dan game untuk UMKM dan bisnis. Harga tertulis jelas sejak awal, proses transparan per milestone, garansi bug-fix 30 hari. Konsultasi gratis via WhatsApp.',
+    'Virel Studio adalah jasa pembuatan website, aplikasi, dan game untuk bisnis dan instansi, dari usaha kecil sampai perusahaan, yayasan, dan sekolah. Harga tertulis jelas sejak awal, proses transparan per milestone, garansi bug-fix 30 hari. Konsultasi gratis via WhatsApp.',
   path: '/',
 });
 
