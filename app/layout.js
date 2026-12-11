@@ -17,7 +17,7 @@ const jsonLdGlobal = {
       logo: `${BASE_URL}/assets/maskot-lambai-512.png`,
       image: `${BASE_URL}/assets/maskot-lambai-512.png`,
       description:
-        'Jasa pembuatan website, aplikasi, dan game untuk bisnis dan instansi, dari usaha kecil sampai perusahaan, yayasan, dan sekolah. Harga tertulis jelas sejak awal, proses transparan per milestone, garansi bug-fix 30 hari.',
+        'Jasa pembuatan website, aplikasi, dan game. Harga tertulis jelas sejak awal, proses transparan per milestone, garansi bug-fix 30 hari.',
       email: 'virelstudio.id@gmail.com',
       priceRange: 'Mulai dari Rp750.000',
       areaServed: { '@type': 'Country', name: 'Indonesia' },
