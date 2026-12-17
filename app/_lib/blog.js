@@ -123,12 +123,12 @@ function navigasi(aktif) {
     .join('\n        ');
   const sebelum =
     aktif > 1
-      ? `<a class="btn btn-outline-dark" href="${urlHalaman(aktif - 1)}">← Sebelumnya</a>`
-      : `<span class="btn btn-outline-dark is-disabled" aria-disabled="true">← Sebelumnya</span>`;
+      ? `<a class="btn btn-outline-dark page-prev" href="${urlHalaman(aktif - 1)}" aria-label="Halaman sebelumnya"><span class="page-nav-label">← Sebelumnya</span></a>`
+      : `<span class="btn btn-outline-dark page-prev is-disabled" aria-disabled="true"><span class="page-nav-label">← Sebelumnya</span></span>`;
   const berikut =
     aktif < jumlahHalaman
-      ? `<a class="btn btn-outline-dark" href="${urlHalaman(aktif + 1)}">Berikutnya →</a>`
-      : `<span class="btn btn-outline-dark is-disabled" aria-disabled="true">Berikutnya →</span>`;
+      ? `<a class="btn btn-outline-dark page-next" href="${urlHalaman(aktif + 1)}" aria-label="Halaman berikutnya"><span class="page-nav-label">Berikutnya →</span></a>`
+      : `<span class="btn btn-outline-dark page-next is-disabled" aria-disabled="true"><span class="page-nav-label">Berikutnya →</span></span>`;
   return `<nav class="pagination" aria-label="Halaman blog">
         ${sebelum}
         ${nomor}

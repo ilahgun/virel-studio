@@ -875,3 +875,17 @@ html.js :is(.edu-service, .card, .step, .faq-item, .side-block, .edu-why-panel, 
     transform: none;
   }
 }
+
+/* Pagination satu baris di layar kecil: tombol Sebelumnya/Berikutnya
+   menyusut jadi panah saja supaya nomor halaman tidak menumpuk. */
+@media (max-width: 620px) {
+  .pagination { flex-wrap: nowrap; gap: 6px; }
+  .pagination .page-num { min-width: 40px; padding: 9px 6px; font-size: 0.92rem; }
+  .pagination .page-prev, .pagination .page-next {
+    min-width: 40px; padding: 9px 0; text-align: center; font-size: 1rem; line-height: 1.2;
+  }
+  .pagination .page-nav-label { display: none; }
+  .pagination .page-prev::before { content: "←"; }
+  .pagination .page-next::before { content: "→"; }
+  .pagination .page-ellipsis { padding: 9px 0; }
+}
