@@ -290,7 +290,7 @@ table.compare tr:last-child td { border-bottom: none; }
   .wa-float { right: 16px; bottom: 16px; }
 
   /* Semua grid menumpuk jadi 1 kolom */
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
 
   /* Tipografi & ruang lebih ramping di layar kecil */
   .page-head { padding: 36px 0 30px; margin-bottom: 28px; }
@@ -713,7 +713,14 @@ html.js .blog-side .blog-tools { margin-bottom: 0; }
 .blog-side .blog-cats { flex-direction: column; align-items: stretch; }
 .blog-side .cat-chip { display: flex; align-items: center; justify-content: space-between; text-align: left; }
 @media (max-width: 900px) {
-  .blog-layout { grid-template-columns: 1fr; }
+  /* minmax(0, 1fr) + min-width: 0: kolom tidak boleh melebar
+     mengikuti min-content isinya (baris tag nowrap, lencana +
+     tanggal) sampai kartu keluar viewport di HP. */
+  .blog-layout { grid-template-columns: minmax(0, 1fr); }
+  .blog-layout > *, .blog-main, .blog-card { min-width: 0; }
+  .blog-main .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .blog-card .tag-row { flex-wrap: wrap; }
+  .blog-card .card-top { flex-wrap: wrap; }
   .blog-side { position: static; }
   .blog-side .blog-cats { flex-direction: row; }
   .blog-side .cat-chip { display: inline-block; text-align: center; }
