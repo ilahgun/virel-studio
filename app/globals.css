@@ -883,24 +883,28 @@ html.js :is(.edu-service, .card, .step, .faq-item, .side-block, .edu-why-panel, 
   }
 }
 
-/* Pagination satu baris di layar kecil: tombol Sebelumnya/Berikutnya
-   menyusut jadi panah saja dan tombol dikecilkan supaya seluruh baris
-   (panah + maks 5 nomor + elipsis) muat di dalam lebar kartu/konten,
-   tidak melebar keluar layar. */
+/* Pagination satu baris di layar kecil: label Sebelumnya/Berikutnya
+   tetap tampil (permintaan user), ukuran tombol diskalakan mengikuti
+   lebar layar (vw) supaya seluruh baris (label + maks 5 nomor +
+   elipsis) muat di dalam lebar kartu/konten, tidak ditumpuk dan tidak
+   melebar keluar layar. Tombol nomor/elipsis boleh menyusut duluan
+   bila ruang sangat sempit; label tidak dipotong. */
 @media (max-width: 620px) {
-  .pagination { flex-wrap: nowrap; gap: 4px; max-width: 100%; }
-  .pagination .page-num { min-width: 36px; padding: 8px 4px; font-size: 0.9rem; }
-  .pagination .page-prev, .pagination .page-next {
-    min-width: 36px; padding: 8px 0; text-align: center; font-size: 1rem; line-height: 1.2;
+  .pagination {
+    flex-wrap: nowrap; gap: clamp(2px, 0.55vw, 4px);
+    width: 100%; max-width: 100%;
   }
-  .pagination .page-nav-label { display: none; }
-  .pagination .page-prev::before { content: "←"; }
-  .pagination .page-next::before { content: "→"; }
-  .pagination .page-ellipsis { padding: 8px 0; }
-}
-/* HP sangat sempit: kecilkan lagi supaya tetap muat selebar konten. */
-@media (max-width: 380px) {
-  .pagination { gap: 3px; }
-  .pagination .page-num { min-width: 32px; padding: 7px 2px; font-size: 0.85rem; }
-  .pagination .page-prev, .pagination .page-next { min-width: 32px; padding: 7px 0; }
+  .pagination .page-num {
+    flex: 0 1 clamp(22px, 7vw, 34px); min-width: 0;
+    padding: 8px 2px; font-size: clamp(0.78rem, 3.4vw, 0.9rem); line-height: 1.2;
+  }
+  .pagination .page-prev, .pagination .page-next {
+    flex: 0 0 auto; min-width: 0; white-space: nowrap;
+    padding: 8px clamp(3px, 1.4vw, 8px); text-align: center;
+    font-size: clamp(0.58rem, 2.9vw, 0.85rem); line-height: 1.2;
+  }
+  .pagination .page-ellipsis {
+    flex: 0 1 clamp(6px, 1.8vw, 12px); min-width: 0;
+    padding: 8px 0; text-align: center; font-size: 0.8rem; line-height: 1.2;
+  }
 }
