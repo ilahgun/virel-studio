@@ -90,11 +90,11 @@ function katalogJson() {
   return `<script type="application/json" id="blogData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n      `;
 }
 
-// Jendela nomor halaman: maksimal 7 slot. Bila halaman banyak, tampilkan
+// Jendela nomor halaman: maksimal 5 nomor. Bila halaman banyak, tampilkan
 // halaman pertama, terakhir, dan sekitar halaman aktif, sisanya elipsis,
-// supaya baris pagination tidak memenuhi layar.
+// supaya baris pagination (nomor + panah) muat selebar kartu di HP.
 function daftarNomor(aktif) {
-  if (jumlahHalaman <= 7)
+  if (jumlahHalaman <= 5)
     return Array.from({ length: jumlahHalaman }, (_, i) => i + 1);
   const set = new Set([1, jumlahHalaman, aktif - 1, aktif, aktif + 1]);
   const list = [...set]

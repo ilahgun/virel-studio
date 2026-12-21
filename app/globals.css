@@ -884,15 +884,23 @@ html.js :is(.edu-service, .card, .step, .faq-item, .side-block, .edu-why-panel, 
 }
 
 /* Pagination satu baris di layar kecil: tombol Sebelumnya/Berikutnya
-   menyusut jadi panah saja supaya nomor halaman tidak menumpuk. */
+   menyusut jadi panah saja dan tombol dikecilkan supaya seluruh baris
+   (panah + maks 5 nomor + elipsis) muat di dalam lebar kartu/konten,
+   tidak melebar keluar layar. */
 @media (max-width: 620px) {
-  .pagination { flex-wrap: nowrap; gap: 6px; }
-  .pagination .page-num { min-width: 40px; padding: 9px 6px; font-size: 0.92rem; }
+  .pagination { flex-wrap: nowrap; gap: 4px; max-width: 100%; }
+  .pagination .page-num { min-width: 36px; padding: 8px 4px; font-size: 0.9rem; }
   .pagination .page-prev, .pagination .page-next {
-    min-width: 40px; padding: 9px 0; text-align: center; font-size: 1rem; line-height: 1.2;
+    min-width: 36px; padding: 8px 0; text-align: center; font-size: 1rem; line-height: 1.2;
   }
   .pagination .page-nav-label { display: none; }
   .pagination .page-prev::before { content: "←"; }
   .pagination .page-next::before { content: "→"; }
-  .pagination .page-ellipsis { padding: 9px 0; }
+  .pagination .page-ellipsis { padding: 8px 0; }
+}
+/* HP sangat sempit: kecilkan lagi supaya tetap muat selebar konten. */
+@media (max-width: 380px) {
+  .pagination { gap: 3px; }
+  .pagination .page-num { min-width: 32px; padding: 7px 2px; font-size: 0.85rem; }
+  .pagination .page-prev, .pagination .page-next { min-width: 32px; padding: 7px 0; }
 }
