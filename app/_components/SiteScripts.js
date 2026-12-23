@@ -217,9 +217,9 @@ export default function SiteScripts() {
     function kartuHtml(a) {
       const thumb = a.gambar
         ? '<a href="/artikel/' +
-          a.slug +
+          esc(a.slug) +
           '"><img class="blog-thumb" src="' +
-          a.gambar +
+          esc(a.gambar) +
           '" alt="' +
           esc(a.kataKunci) +
           '" loading="lazy"></a>\n          '
@@ -243,7 +243,7 @@ export default function SiteScripts() {
         '</span><span class="meta">' +
         esc(a.tanggal) +
         '</span></div>\n          <h3><a href="/artikel/' +
-        a.slug +
+        esc(a.slug) +
         '">' +
         esc(a.judul) +
         '</a></h3>\n          <p>' +
@@ -251,7 +251,7 @@ export default function SiteScripts() {
         '</p>\n          ' +
         (tags ? '<div class="tag-row">' + tags + '</div>\n          ' : '') +
         '<a class="btn btn-outline-dark" href="/artikel/' +
-        a.slug +
+        esc(a.slug) +
         '">Baca Artikel</a>\n        </article>'
       );
     }

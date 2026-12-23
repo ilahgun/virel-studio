@@ -14,3 +14,8 @@ tmp/
 node_modules/
 .next/
 out/
+
+# Rahasia
+.env
+.env.*
+!.env.example

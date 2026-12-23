@@ -37,7 +37,7 @@ export default function Beranda() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(html)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(html)).replace(/</g, '\\u003c') }}
       />
       <StaticMain html={html} />
     </>

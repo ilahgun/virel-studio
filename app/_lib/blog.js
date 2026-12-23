@@ -16,7 +16,7 @@ export function urlHalaman(n) {
 function kartu(a) {
   // Thumbnail featured image; alt wajib = kata kunci utama artikel.
   const thumb = a.gambar
-    ? `<a href="/artikel/${a.slug}"><img class="blog-thumb" src="${a.gambar}" alt="${escapeHtml(a.kataKunci)}" loading="lazy"></a>\n          `
+    ? `<a href="/artikel/${escapeHtml(a.slug)}"><img class="blog-thumb" src="${escapeHtml(a.gambar)}" alt="${escapeHtml(a.kataKunci)}" loading="lazy"></a>\n          `
     : '';
   const tags = (a.tags || [])
     .slice(0, 3)
@@ -27,9 +27,9 @@ function kartu(a) {
     .join(' ');
   return `<article class="card blog-card">
           ${thumb}<div class="card-top"><span class="cat-badge">${escapeHtml(a.kategori)}</span><span class="meta">${escapeHtml(a.tanggal)}</span></div>
-          <h3><a href="/artikel/${a.slug}">${escapeHtml(a.judul)}</a></h3>
+          <h3><a href="/artikel/${escapeHtml(a.slug)}">${escapeHtml(a.judul)}</a></h3>
           <p>${escapeHtml(a.ringkasan)}</p>
-          ${tags ? `<div class="tag-row">${tags}</div>\n          ` : ''}<a class="btn btn-outline-dark" href="/artikel/${a.slug}">Baca Artikel</a>
+          ${tags ? `<div class="tag-row">${tags}</div>\n          ` : ''}<a class="btn btn-outline-dark" href="/artikel/${escapeHtml(a.slug)}">Baca Artikel</a>
         </article>`;
 }
 
