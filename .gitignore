@@ -19,3 +19,7 @@ out/
 .env
 .env.*
 !.env.example
+
+# WebP gambar artikel dibuat saat build (scripts/generate-webp.mjs),
+# repo hanya menyimpan JPG sumbernya
+public/artikel/*.webp

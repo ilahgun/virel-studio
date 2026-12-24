@@ -2,6 +2,7 @@
 // Halaman 1 di /blog, halaman lanjutan di /blog/2, /blog/3, dst.
 import { readFragment, escapeHtml } from './content';
 import { semuaArtikel } from './artikel';
+import { gambarWebp } from './gambar';
 
 export const PER_HALAMAN = 6;
 export const jumlahHalaman = Math.ceil(semuaArtikel.length / PER_HALAMAN);
@@ -16,7 +17,7 @@ export function urlHalaman(n) {
 function kartu(a) {
   // Thumbnail featured image; alt wajib = kata kunci utama artikel.
   const thumb = a.gambar
-    ? `<a href="/artikel/${escapeHtml(a.slug)}"><img class="blog-thumb" src="${escapeHtml(a.gambar)}" alt="${escapeHtml(a.kataKunci)}" loading="lazy"></a>\n          `
+    ? `<a href="/artikel/${escapeHtml(a.slug)}"><img class="blog-thumb" src="${escapeHtml(gambarWebp(a.gambar))}" alt="${escapeHtml(a.kataKunci)}" loading="lazy"></a>\n          `
     : '';
   const tags = (a.tags || [])
     .slice(0, 3)
@@ -85,7 +86,9 @@ function katalogJson() {
     tags: a.tags || [],
     ringkasan: a.ringkasan,
     kataKunci: a.kataKunci,
-    gambar: a.gambar || null,
+    // Katalog ini hanya untuk kartu hasil pencarian di browser,
+    // jadi gambarnya versi WebP tampilan (og:image tetap JPG).
+    gambar: a.gambar ? gambarWebp(a.gambar) : null,
   }));
   return `<script type="application/json" id="blogData">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n      `;
 }

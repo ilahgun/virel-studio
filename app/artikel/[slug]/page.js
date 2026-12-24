@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import ArticleSidebar from '../../_components/ArticleSidebar';
 import { readFragment, escapeHtml, BASE_URL } from '../../_lib/content';
 import { semuaArtikel, artikelBySlug } from '../../_lib/artikel';
+import { gambarWebp } from '../../_lib/gambar';
 
 export function generateStaticParams() {
   return semuaArtikel.map((a) => ({ slug: a.slug }));
@@ -75,7 +76,7 @@ export default async function ArtikelPage({ params }) {
       <h1 style="font-family:'Plus Jakarta Sans','Poppins',sans-serif;font-weight:800;letter-spacing:-0.02em;color:var(--ink-2);font-size:2.1rem;line-height:1.22;margin:14px 0 8px;">${escapeHtml(a.judul)}</h1>
       <div class="meta" style="color:var(--muted-2);font-size:.9rem;margin-bottom:24px;">Diterbitkan ${escapeHtml(a.tanggal)} • oleh Tim Virel Studio</div>
       <div class="article-tags"><a class="cat-badge" href="/blog?kategori=${encodeURIComponent(a.kategori)}">${escapeHtml(a.kategori)}</a>${(a.tags || []).map((t) => ` <a class="tag-chip" href="/blog?cari=${encodeURIComponent(t)}">#${escapeHtml(t)}</a>`).join('')}</div>
-${a.gambar ? `      <img class="article-hero" src="${a.gambar}" alt="${escapeHtml(a.kataKunci)}">\n` : ''}
+${a.gambar ? `      <img class="article-hero" src="${gambarWebp(a.gambar)}" alt="${escapeHtml(a.kataKunci)}">\n` : ''}
 ${isi}`;
   return (
     <>

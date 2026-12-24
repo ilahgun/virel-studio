@@ -1,6 +1,7 @@
 // Sidebar halaman artikel: blok Artikel Terkait, Artikel Terbaru, dan
 // kartu CTA konsultasi. Data berasal dari content/artikel/index.json lewat
 // helper app/_lib/artikel (semuaArtikel sudah terurut terbaru lebih dulu).
+import { gambarWebp } from '../_lib/gambar';
 export default function ArticleSidebar({ aktif, daftar }) {
   const lain = daftar.filter((x) => x.slug !== aktif.slug);
 
@@ -26,7 +27,7 @@ export default function ArticleSidebar({ aktif, daftar }) {
         {x.gambar ? (
           <img
             className="side-thumb"
-            src={x.gambar}
+            src={gambarWebp(x.gambar)}
             alt={x.kataKunci}
             loading="lazy"
           />
