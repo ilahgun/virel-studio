@@ -190,14 +190,19 @@ p.section-sub { color: var(--muted); max-width: 760px; margin-bottom: 28px; }
 .step p { color: var(--muted); font-size: 0.95rem; }
 
 /* ---------- Tabel ---------- */
-.table-wrap { overflow-x: auto; margin: 18px 0; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; min-width: 0; margin: 18px 0; }
 table.compare { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
 table.compare th, table.compare td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.95rem; vertical-align: top; }
 table.compare th { background: var(--navy); color: #fff; }
 table.compare tr:last-child td { border-bottom: none; }
 
 /* ---------- Artikel ---------- */
-.article-body { max-width: 780px; overflow-wrap: break-word; }
+.article-body { max-width: 780px; min-width: 0; overflow-wrap: break-word; }
+.article-body :is(img, video, iframe) { max-width: 100%; height: auto; }
+.article-body pre { max-width: 100%; overflow-x: auto; }
+/* Tabel isi artikel yang tidak dibungkus .table-wrap tetap scroll-x
+   di tempatnya sendiri, tidak melebar keluar kolom. */
+.article-body > table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .article-body h2 { color: var(--navy); margin: 30px 0 10px; font-size: 1.4rem; }
 .article-body h3 { color: var(--navy-2); margin: 22px 0 8px; font-size: 1.15rem; }
 .article-body p { margin-bottom: 14px; }
@@ -280,8 +285,14 @@ table.compare tr:last-child td { border-bottom: none; }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
   .grid > * { min-width: 0; }
 
-  /* Halaman artikel jadi satu kolom: sidebar menumpuk di bawah isi */
-  .article-layout { grid-template-columns: 1fr; }
+  /* Halaman artikel jadi satu kolom: sidebar menumpuk di bawah isi.
+     minmax(0, 1fr) + min-width: 0 wajib: kolom 1fr polos tidak boleh
+     menyusut di bawah min-content isinya (tabel isi artikel ±416px),
+     sehingga seluruh kolom artikel melebar melewati viewport HP dan
+     teks kanan terpotong (laporan user 26 Des 2026). Tabel tetap
+     scroll-x di dalam .table-wrap-nya sendiri. */
+  .article-layout { grid-template-columns: minmax(0, 1fr); }
+  .article-layout > *, .article-body, .article-sidebar { min-width: 0; max-width: 100%; }
   .article-sidebar { position: static; }
 }
 
