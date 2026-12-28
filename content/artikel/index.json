@@ -1,5 +1,22 @@
 [
   {
+    "slug": "keamanan-website-serangan-ai",
+    "gambar": "/artikel/keamanan-website-serangan-ai.jpg",
+    "judul": "Keamanan Website dari Serangan AI: Yang Perlu Disiapkan Pemilik Website dan Aplikasi",
+    "tanggal": "28 Desember 2026",
+    "tanggalISO": "2026-12-28",
+    "kategori": "Teknis & Perawatan",
+    "kataKunci": "keamanan website dari serangan AI",
+    "metaDescription": "Keamanan website dari serangan AI bisa disiapkan tanpa alat mahal: verifikasi dua langkah, update rutin, batasi akses admin, dan kebiasaan verifikasi pesan.",
+    "ringkasan": "Pesan penipuan kini bisa ditulis rapi oleh AI dan celah website dipindai otomatis. Ini lima persiapan praktis pemilik website dan aplikasi: verifikasi dua langkah, pembaruan rutin, batas akses admin, cadangan data, dan kebiasaan verifikasi.",
+    "tags": [
+      "keamanan website",
+      "serangan AI",
+      "phishing",
+      "verifikasi dua langkah"
+    ]
+  },
+  {
     "slug": "audit-website-akhir-tahun",
     "gambar": "/artikel/audit-website-akhir-tahun.jpg",
     "judul": "Audit Website Akhir Tahun: Cek Kecepatan, Tautan Rusak, dan Info Kedaluwarsa Sebelum Masuk 2027",
